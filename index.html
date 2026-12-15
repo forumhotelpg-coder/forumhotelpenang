@@ -167,6 +167,20 @@
   .room-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .room-tags span { font-size: .78rem; padding: 6px 12px; border: 1px solid var(--line); background: var(--white); color: var(--muted); border-radius: 30px; }
   .room .btn { align-self: flex-start; }
+  .room-price-hint { margin: -6px 0 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--bronze); }
+  /* Room rates for the chosen dates (booking section) */
+  .rates { margin-top: 22px; }
+  .rates-prompt { padding: 18px 20px; border: 1px dashed rgba(224,192,141,.45); color: #d7cfc3; font-size: .95rem; }
+  .rates-head { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; font-weight: 500; }
+  .rate { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 22px; align-items: center; padding: 14px 18px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); margin-bottom: 8px; }
+  .rate.on { border-color: var(--gold); background: rgba(224,192,141,.08); }
+  .rate-name { color: #fff; font-size: 1rem; }
+  .rate-name small { display: block; color: #a89e90; font-size: .8rem; margin-top: 2px; }
+  .rate-price { text-align: right; color: #a89e90; font-size: .8rem; }
+  .rate-price strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; color: var(--gold-light); font-variant-numeric: lining-nums; line-height: 1.1; }
+  .rate button { padding: 9px 18px; border-radius: 30px; border: 1px solid var(--gold); background: none; color: var(--gold-light); font: inherit; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; min-height: 40px; }
+  .rate.on button, .rate button:hover { background: var(--gold); color: var(--black); }
+  @media (max-width: 640px) { .rate { grid-template-columns: 1fr auto; } .rate button { grid-column: 1 / -1; } }
   .room-hol { flex-basis: 100%; font-style: normal; font-size: .85rem; color: var(--bronze); margin-top: 6px; }
   .room-hol span { color: inherit !important; font-size: inherit !important; }
   .room-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: -6px 0 24px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -754,6 +768,7 @@
         <span data-i18n="bk.submit">Request via WhatsApp</span>
       </button>
     </form>
+    <div class="rates" id="rates" aria-live="polite"></div>
     <p class="quote" id="quote" aria-live="polite"></p>
     <div class="pay" id="payment">
       <h3 class="pay-title" data-i18n="pay.title">Payment</h3>
@@ -827,8 +842,8 @@
           <h3 data-i18n="r.sk">Standard King Room</h3>
           <p data-i18n="sk.d">A cosy, well-designed room with a king bed and warm lighting — perfect for couples or solo travellers.</p>
           <div class="room-tags"><span data-i18n="tag.king">King bed</span><span data-i18n="tag.2g">Up to 2 guests</span><span data-i18n="tag.nowin">No window</span><span data-i18n="tag.desk">Work desk</span><span data-i18n="tag.bath">Private bathroom</span></div>
-          <div class="room-price"><strong>RM 150</strong><span data-i18n="rm.night">/ night</span><em class="room-hol"><span data-i18n="rm.hol">Public holidays</span>: RM 169 <span data-i18n="rm.night">/ night</span></em></div>
-          <a href="#booking" class="btn" data-room="Standard King Room" data-i18n="rm.book">Book this room</a>
+          <p class="room-price-hint" data-i18n="rm.hint">Choose your dates to see the price</p>
+          <a href="#booking" class="btn" data-room="Standard King Room" data-i18n="rm.book">Check price &amp; book</a>
         </div>
       </article>
 
@@ -841,8 +856,8 @@
           <h3 data-i18n="r.dk">Deluxe King Room</h3>
           <p data-i18n="dk.d">Our larger king room with big windows and city views, a lounge bench and a modern bathroom.</p>
           <div class="room-tags"><span data-i18n="tag.king">King bed</span><span data-i18n="tag.2g">Up to 2 guests</span><span data-i18n="tag.win">Window</span><span data-i18n="tag.desk">Work desk</span><span data-i18n="tag.bath">Private bathroom</span></div>
-          <div class="room-price"><strong>RM 172</strong><span data-i18n="rm.night">/ night</span><em class="room-hol"><span data-i18n="rm.hol">Public holidays</span>: RM 180 <span data-i18n="rm.night">/ night</span></em></div>
-          <a href="#booking" class="btn" data-room="Deluxe King Room" data-i18n="rm.book">Book this room</a>
+          <p class="room-price-hint" data-i18n="rm.hint">Choose your dates to see the price</p>
+          <a href="#booking" class="btn" data-room="Deluxe King Room" data-i18n="rm.book">Check price &amp; book</a>
         </div>
       </article>
 
@@ -855,8 +870,8 @@
           <h3 data-i18n="r.dt">Deluxe Twin Room</h3>
           <p data-i18n="dt.d">Spacious and bright with two super single beds — ideal for friends or colleagues travelling together.</p>
           <div class="room-tags"><span data-i18n="tag.twin">Two super single beds</span><span data-i18n="tag.2g">Up to 2 guests</span><span data-i18n="tag.win">Window</span><span data-i18n="tag.desk">Work desk</span><span data-i18n="tag.bath">Private bathroom</span></div>
-          <div class="room-price"><strong>RM 182</strong><span data-i18n="rm.night">/ night</span><em class="room-hol"><span data-i18n="rm.hol">Public holidays</span>: RM 196 <span data-i18n="rm.night">/ night</span></em></div>
-          <a href="#booking" class="btn" data-room="Deluxe Twin Room" data-i18n="rm.book">Book this room</a>
+          <p class="room-price-hint" data-i18n="rm.hint">Choose your dates to see the price</p>
+          <a href="#booking" class="btn" data-room="Deluxe Twin Room" data-i18n="rm.book">Check price &amp; book</a>
         </div>
       </article>
 
@@ -869,8 +884,8 @@
           <h3 data-i18n="r.tr">Deluxe Triple Room</h3>
           <p data-i18n="tr.d">Room for three, with a king bed and a super single bed, plenty of storage and a comfortable work area.</p>
           <div class="room-tags"><span data-i18n="tag.qs">1 king + 1 super single bed</span><span data-i18n="tag.3g">Up to 3 guests</span><span data-i18n="tag.win">Window</span><span data-i18n="tag.desk">Work desk</span><span data-i18n="tag.bath">Private bathroom</span></div>
-          <div class="room-price"><strong>RM 272</strong><span data-i18n="rm.night">/ night</span><em class="room-hol"><span data-i18n="rm.hol">Public holidays</span>: RM 296 <span data-i18n="rm.night">/ night</span></em></div>
-          <a href="#booking" class="btn" data-room="Deluxe Triple Room" data-i18n="rm.book">Book this room</a>
+          <p class="room-price-hint" data-i18n="rm.hint">Choose your dates to see the price</p>
+          <a href="#booking" class="btn" data-room="Deluxe Triple Room" data-i18n="rm.book">Check price &amp; book</a>
         </div>
       </article>
 
@@ -883,8 +898,8 @@
           <h3 data-i18n="r.fa">Deluxe Family Room</h3>
           <p data-i18n="fa.d">Our most spacious room, with two king beds — made for families exploring Penang together.</p>
           <div class="room-tags"><span data-i18n="tag.large">Two king beds</span><span data-i18n="tag.4g">Up to 4 guests</span><span data-i18n="tag.win">Window</span><span data-i18n="tag.desk">Work desk</span><span data-i18n="tag.space">Spacious layout</span><span data-i18n="tag.bath">Private bathroom</span></div>
-          <div class="room-price"><strong>RM 369</strong><span data-i18n="rm.night">/ night</span><em class="room-hol"><span data-i18n="rm.hol">Public holidays</span>: RM 396 <span data-i18n="rm.night">/ night</span></em></div>
-          <a href="#booking" class="btn" data-room="Deluxe Family Room" data-i18n="rm.book">Book this room</a>
+          <p class="room-price-hint" data-i18n="rm.hint">Choose your dates to see the price</p>
+          <a href="#booking" class="btn" data-room="Deluxe Family Room" data-i18n="rm.book">Check price &amp; book</a>
         </div>
       </article>
     </div>
@@ -1258,7 +1273,7 @@
       'fa.d': '我们最宽敞的房型，配有两张特大床——专为一同游览槟城的家庭而设。',
       'tag.king': '特大床', 'tag.2g': '最多 2 位', 'tag.3g': '最多 3 位', 'tag.4g': '最多 4 位', 'tag.desk': '办公桌', 'tag.bath': '独立浴室',
       'tag.twin': '两张超级单人床', 'tag.view': '城市景观', 'tag.qs': '1 张特大床 + 1 张超级单人床', 'tag.large': '两张特大床', 'tag.space': '宽敞空间',
-      'rm.book': '预订此房型', 'rm.night': '/ 晚', 'rm.hol': '公共假期', 'tag.nowin': '无窗', 'tag.win': '有窗',
+      'rm.book': '查看价格并预订', 'rm.hint': '选择入住日期后即可查看价格', 'rm.night': '/ 晚', 'rm.hol': '公共假期', 'tag.nowin': '无窗', 'tag.win': '有窗',
       'fc.title': '一应俱全', 'fc.lead': '简单而用心的舒适体验——让您尽情畅游槟城，回来也能好好放松。',
       'f1.t': '24 小时前台', 'f1.d': '随时办理入住——我们的团队一直都在。',
       'f2.t': '免费 Wi-Fi', 'f2.d': '所有客房及大堂均覆盖高速网络。',
@@ -1346,7 +1361,7 @@
       'fa.d': 'Bilik kami yang paling luas, dengan dua katil king — direka untuk keluarga yang menerokai Pulau Pinang bersama.',
       'tag.king': 'Katil king', 'tag.2g': 'Sehingga 2 tetamu', 'tag.3g': 'Sehingga 3 tetamu', 'tag.4g': 'Sehingga 4 tetamu', 'tag.desk': 'Meja kerja', 'tag.bath': 'Bilik mandi peribadi',
       'tag.twin': 'Dua katil super single', 'tag.view': 'Pemandangan bandar', 'tag.qs': '1 katil king + 1 katil super single', 'tag.large': 'Dua katil king', 'tag.space': 'Ruang yang luas',
-      'rm.book': 'Tempah bilik ini', 'rm.night': '/ malam', 'rm.hol': 'Cuti umum', 'tag.nowin': 'Tiada tingkap', 'tag.win': 'Ada tingkap',
+      'rm.book': 'Semak harga &amp; tempah', 'rm.hint': 'Pilih tarikh anda untuk melihat harga', 'rm.night': '/ malam', 'rm.hol': 'Cuti umum', 'tag.nowin': 'Tiada tingkap', 'tag.win': 'Ada tingkap',
       'fc.title': 'Semua yang anda perlukan', 'fc.lead': 'Keselesaan ringkas yang disediakan dengan baik — supaya anda dapat menikmati Pulau Pinang dan kembali berehat dengan tenang.',
       'f1.t': 'Kaunter depan 24/7', 'f1.d': 'Daftar masuk bila-bila masa — pasukan kami sentiasa ada.',
       'f2.t': 'Wi-Fi percuma', 'f2.d': 'Internet laju di setiap bilik dan lobi.',
@@ -1402,7 +1417,11 @@
     'msg.join': 'Hello Forum Hotel, I would like to join Forum Club:',
     'q.room': 'Room', 'q.heritage': 'Heritage fee', 'q.ttax': 'Tourism tax',
     'q.total': (n, total) => `${n} night${n > 1 ? 's' : ''} · Estimated total <strong>RM ${total}</strong>`,
-    'q.hol': h => `Includes ${h} public holiday night${h > 1 ? 's' : ''} at holiday rates.`
+    'q.hol': h => `Includes ${h} night${h > 1 ? 's' : ''} at the public holiday rate (public holidays and all of December).`,
+    'rt.prompt': 'Choose your check-in and check-out dates to see room prices.',
+    'rt.head': (n, ci, co) => `Room prices · ${ci} – ${co} · ${n} night${n > 1 ? 's' : ''}`,
+    'rt.avg': p => `avg RM ${p} / night`, 'rt.room': '+ 8% service tax', 'q.sst': 'Service tax 8%',
+    'rt.sel': 'Select', 'rt.on': 'Selected'
   };
   Object.assign(T.zh, {
     'fc.nav.home': '酒店首页', 'fc.nav.perks': '会员礼遇', 'fc.nav.tiers': '会员等级', 'fc.nav.faq': '常见问题', 'fc.joinFree': '免费加入',
@@ -1446,7 +1465,11 @@
     'pay.copy': '复制', 'pay.copied': '已复制！', 'pay.ref': '转账备注请填写您的姓名。',
     'msg.total': '预计总价',
     'q.total': (n, total) => `${n} 晚 · 预计总价 <strong>RM ${total}</strong>`,
-    'q.hol': h => `含 ${h} 晚公共假期，按假期价格计算。`
+    'q.hol': h => `含 ${h} 晚按公共假期价格计算（公共假期及整个 12 月）。`,
+    'rt.prompt': '请先选择入住和退房日期，即可查看房间价格。',
+    'rt.head': (n, ci, co) => `房间价格 · ${ci} – ${co} · ${n} 晚`,
+    'rt.avg': p => `平均每晚 RM ${p}`, 'rt.room': '+ 8% 服务税', 'q.sst': '服务税 8%',
+    'rt.sel': '选择', 'rt.on': '已选择'
   });
   Object.assign(T.ms, {
     'fc.nav.home': 'Hotel', 'fc.nav.perks': 'Faedah', 'fc.nav.tiers': 'Tahap Keahlian', 'fc.nav.faq': 'Soalan Lazim', 'fc.joinFree': 'Sertai percuma',
@@ -1490,7 +1513,11 @@
     'pay.copy': 'Salin', 'pay.copied': 'Disalin!', 'pay.ref': 'Sila gunakan nama anda sebagai rujukan pembayaran.',
     'msg.total': 'Anggaran jumlah',
     'q.total': (n, total) => `${n} malam · Anggaran jumlah <strong>RM ${total}</strong>`,
-    'q.hol': h => `Termasuk ${h} malam cuti umum pada kadar cuti.`
+    'q.hol': h => `Termasuk ${h} malam pada kadar cuti umum (cuti umum dan sepanjang Disember).`,
+    'rt.prompt': 'Pilih tarikh daftar masuk dan daftar keluar untuk melihat harga bilik.',
+    'rt.head': (n, ci, co) => `Harga bilik · ${ci} – ${co} · ${n} malam`,
+    'rt.avg': p => `purata RM ${p} / malam`, 'rt.room': '+ cukai perkhidmatan 8%', 'q.sst': 'Cukai perkhidmatan 8%',
+    'rt.sel': 'Pilih', 'rt.on': 'Dipilih'
   });
 
   T.zh['am.title'] = '全部设施与服务';
@@ -1548,6 +1575,8 @@
     '2026-01-01', '2026-02-01', '2026-02-02', '2026-02-17', '2026-02-18', '2026-03-07', '2026-03-20', '2026-03-21', '2026-03-22', '2026-03-23',
     '2026-05-01', '2026-05-27', '2026-05-31', '2026-06-01', '2026-06-02', '2026-06-17', '2026-07-07', '2026-07-11', '2026-08-25', '2026-08-31',
     '2026-09-16', '2026-11-08', '2026-11-09', '2026-12-25',
+    // Chinese New Year 2027: every night from 3 to 13 Feb is charged at the holiday rate
+    '2027-02-03', '2027-02-04', '2027-02-05', '2027-02-09', '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
     '2027-01-01', '2027-01-22', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-24', '2027-03-10', '2027-03-11', '2027-05-01', '2027-05-17',
     '2027-05-20', '2027-06-06', '2027-06-07', '2027-07-07', '2027-07-10', '2027-08-15', '2027-08-16', '2027-08-31', '2027-09-16', '2027-10-28',
     '2027-12-25',
@@ -1557,30 +1586,52 @@
 
   const HERITAGE_FEE = 2;  // RM per night, all guests
   const TOURISM_TAX = 10;  // RM per night, non-Malaysian guests only
+  const SERVICE_TAX = 0.08; // 8% service tax (SST), added on top of the room price
   let bookingReady = false; // set once the booking date fields are initialised below
 
-  // Each night is priced by its date: a night that falls on a public holiday uses the holiday rate.
-  function quote() {
+  // Each night is priced by its date: a public holiday, or any night in December, uses the holiday rate.
+  function quote(roomName) {
     const ci = document.getElementById('checkin').value, co = document.getElementById('checkout').value;
-    const prices = PRICES[document.getElementById('roomType').value];
+    const prices = PRICES[roomName || document.getElementById('roomType').value];
     if (!ci || !co || co <= ci || !prices) return null;
     let nights = 0, holidays = 0, room = 0;
     for (let d = ci; d < co; d = addDays(d, 1)) {
-      const hol = HOLIDAYS.has(d);
+      const hol = HOLIDAYS.has(d) || d.slice(5, 7) === '12'; // all of December is charged at the holiday rate
       nights++; holidays += hol; room += prices[hol ? 1 : 0];
     }
     const foreign = document.getElementById('nationality').value === 'fo';
     const heritage = HERITAGE_FEE * nights, ttax = foreign ? TOURISM_TAX * nights : 0;
-    return { nights, holidays, room, heritage, ttax, total: room + heritage + ttax };
+    const sst = Math.round(room * SERVICE_TAX * 100) / 100; // 8% service tax on the room price only
+    return { nights, holidays, room, sst, heritage, ttax, total: Math.round((room + sst + heritage + ttax) * 100) / 100 };
   }
-  const breakdown = q => [`${t('q.room')} RM ${q.room}`, `${t('q.heritage')} RM ${q.heritage}`]
-    .concat(q.ttax ? [`${t('q.ttax')} RM ${q.ttax}`] : []).join(' · ');
+  const money = n => n.toFixed(2);
+  const breakdown = q => [`${t('q.room')} RM ${money(q.room)}`, `${t('q.sst')} RM ${money(q.sst)}`, `${t('q.heritage')} RM ${money(q.heritage)}`]
+    .concat(q.ttax ? [`${t('q.ttax')} RM ${money(q.ttax)}`] : []).join(' · ');
   function updateQuote() {
     const el = document.getElementById('quote');
     if (!el || !bookingReady) return;
     const q = quote();
-    el.innerHTML = q ? t('q.total')(q.nights, q.total) + `<small>${breakdown(q)}</small>` + (q.holidays ? `<small>${t('q.hol')(q.holidays)}</small>` : '') : '';
-    document.getElementById('payAmount').textContent = q ? `RM ${q.total}` : '–';
+    el.innerHTML = q ? t('q.total')(q.nights, money(q.total)) + `<small>${breakdown(q)}</small>` + (q.holidays ? `<small>${t('q.hol')(q.holidays)}</small>` : '') : '';
+    document.getElementById('payAmount').textContent = q ? `RM ${money(q.total)}` : '–';
+    renderRates();
+  }
+  // Prices stay hidden until the guest picks dates; then every room shows its price for that stay.
+  function renderRates() {
+    const box = document.getElementById('rates');
+    const sel = document.getElementById('roomType');
+    const ci = document.getElementById('checkin').value, co = document.getElementById('checkout').value;
+    if (!ci || !co || co <= ci) { box.innerHTML = `<p class="rates-prompt">${t('rt.prompt')}</p>`; return; }
+    const dateFmt = new Intl.DateTimeFormat({ en: 'en-GB', zh: 'zh-CN', ms: 'ms-MY' }[lang], { day: 'numeric', month: 'short', year: 'numeric' });
+    const show = s => { const [y, m, d] = s.split('-').map(Number); return dateFmt.format(new Date(y, m - 1, d)); };
+    const rows = [...sel.options].map(o => {
+      const q = quote(o.value);
+      const on = o.value === sel.value;
+      return `<div class="rate${on ? ' on' : ''}"><div class="rate-name">${o.textContent}<small>${t('rt.avg')(Math.round(q.room / q.nights))}</small></div>` +
+        `<div class="rate-price"><strong>RM ${money(q.room)}</strong>${t('rt.room')}</div>` +
+        `<button type="button" data-pick="${o.value}">${on ? t('rt.on') : t('rt.sel')}</button></div>`;
+    });
+    const n = quote(sel.value).nights;
+    box.innerHTML = `<p class="rates-head">${t('rt.head')(n, show(ci), show(co))}</p>` + rows.join('');
   }
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (!(el.dataset.i18n in T.en)) T.en[el.dataset.i18n] = el.innerHTML;
@@ -1661,21 +1712,32 @@
   const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return fmt(new Date(y, m - 1, d + n)); };
   const checkin = document.getElementById('checkin'), checkout = document.getElementById('checkout');
-  checkin.value = checkin.min = fmt(new Date());
-  checkout.value = checkout.min = addDays(checkin.value, 1);
+  // Dates start empty so no price is shown until the guest chooses their stay.
+  checkin.min = fmt(new Date());
+  checkout.min = addDays(checkin.min, 1);
   checkin.addEventListener('change', () => {
+    if (!checkin.value) return;
     const next = addDays(checkin.value, 1);
     checkout.min = next;
-    if (checkout.value <= checkin.value) checkout.value = next;
+    if (!checkout.value || checkout.value <= checkin.value) checkout.value = next;
   });
   [checkin, checkout, document.getElementById('roomType'), document.getElementById('nationality')].forEach(el => el.addEventListener('change', updateQuote));
   bookingReady = true;
   updateQuote();
 
-  // "Book this room" preselects the room type
+  // Picking a room from the price list selects it in the form
+  document.getElementById('rates').addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]');
+    if (!b) return;
+    document.getElementById('roomType').value = b.dataset.pick;
+    updateQuote();
+  });
+
+  // "Check price & book" preselects the room type and asks for dates
   document.querySelectorAll('[data-room]').forEach(a => a.addEventListener('click', () => {
     document.getElementById('roomType').value = a.dataset.room;
     updateQuote();
+    if (!checkin.value) setTimeout(() => checkin.focus({ preventScroll: true }), 500);
   }));
 
   // Booking request -> WhatsApp, in the visitor's language
@@ -1695,7 +1757,7 @@
       `${t('bk.checkin')}: ${checkin.value}`,
       `${t('bk.checkout')}: ${checkout.value} (${t('msg.nights')(nights)})`,
       `${t('bk.guests')}: ${selected('guests')}`,
-      `${t('msg.total')}: RM ${q.total} (${breakdown(q)})`
+      `${t('msg.total')}: RM ${money(q.total)} (${breakdown(q)})`
     ].join('\n');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
@@ -1735,8 +1797,8 @@
   }));
   // Club page booking bar fills the main booking form, then jumps to it
   const fcCi = document.getElementById('fcCi'), fcCo = document.getElementById('fcCo');
-  fcCi.value = fcCi.min = checkin.value; fcCo.value = fcCo.min = checkout.value;
-  fcCi.addEventListener('change', () => { const n = addDays(fcCi.value, 1); fcCo.min = n; if (fcCo.value <= fcCi.value) fcCo.value = n; });
+  fcCi.min = checkin.min; fcCo.min = checkout.min;
+  fcCi.addEventListener('change', () => { if (!fcCi.value) return; const n = addDays(fcCi.value, 1); fcCo.min = n; if (!fcCo.value || fcCo.value <= fcCi.value) fcCo.value = n; });
   document.getElementById('fcBook').addEventListener('submit', e => {
     e.preventDefault();
     checkin.value = fcCi.value; checkout.value = fcCo.value; checkout.min = addDays(fcCi.value, 1);
